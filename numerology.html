@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magical Numerology Master | Career & Destiny Analysis</title>
+    <style>
+        :root { --accent: #6c5ce7; --bg: #f8f9fa; --text: #2d3436; --card: #ffffff; }
+        [data-theme='dark'] { --bg: #1e272e; --text: #f1f2f6; --card: #2f3542; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; transition: 0.3s; }
+        .nav { background: var(--accent); color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .card { background: var(--card); padding: 30px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        input, select, button { padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ddd; width: 100%; box-sizing: border-box; font-size: 16px; }
+        button { background: var(--accent); color: white; border: none; font-weight: bold; cursor: pointer; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 300px; margin: 20px auto; }
+        .grid-item { border: 2px solid var(--accent); height: 80px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; border-radius: 10px; }
+        .plane { background: #6c5ce71a; padding: 10px; border-radius: 5px; margin-top: 5px; border-left: 4px solid var(--accent); }
+        .hidden { display: none; }
+        footer { text-align: center; padding: 40px; font-size: 0.8rem; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <strong>✨ Magical Numerology Master</strong>
+    <button onclick="document.body.setAttribute('data-theme', document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')" style="width:auto; padding:5px 15px;">🌓 Theme</button>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>Identify Your Life Purpose</h2>
+        <p><strong>numerology is a science used to identify career paths and life purpose</strong>.</p>
+        <input type="text" id="name" placeholder="Full Name (Chaldean Analysis)">
+        <input type="date" id="dob">
+        <select id="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+        <button onclick="calculate()">Generate Full Report</button>
+    </div>
+
+    <div id="results" class="hidden">
+        <div class="card">
+            <h3>Your Core Numbers</h3>
+            <p id="mRes"></p>
+            <p id="bRes"></p>
+            <p id="kRes"></p>
+            <p id="nRes"></p>
+        </div>
+
+        <div class="card">
+            <h3>Losho Grid & Destiny Planes</h3>
+            <div class="grid" id="loshoGrid"></div>
+            <div id="planeResults"></div>
+        </div>
+
+        <div class="card">
+            <h3>Vibrational Guidance</h3>
+            <p id="careerRes"></p>
+            <p id="healthRes"></p>
+            <p id="remedyRes"></p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Magical Numerology Pro. Content based on "Magical Effect of Numbers" by Suneeta Das.</p>
+    <p>Disclaimer: This tool is for informational purposes only and does not replace professional advice [7].</p>
+</footer>
+
+<script>
+const chaldean = { A:1,I:1,J:1,Q:1,Y:1, B:2,K:2,R:2, C:3,G:3,L:3,S:3, D:4,M:4,T:4, E:5,H:5,N:5,X:5, U:6,V:6,W:6, O:7,Z:7, F:8,P:8 };
+const careers = { 1: "Leadership, Govt Service [8].", 2: "Art, Navy, or Liquid-based business [8].", 3: "Teaching, Counseling, or Spiritual work [8].", 5: "Banking, Finance, or Communications [9].", 8: "Law, Iron/Steel industry, or NGO work [10]." };
+const remedies = { 1: "Rise before sunrise to hug the Sun's energy. Wear Red [11].", 2: "Drink from a silver glass. Spend time in moonlight [12].", 8: "Serve the needy. Avoid non-veg food to balance Saturn [13, 14]." };
+
+function reduce(n, ignoreZero = true) {
+    let s = String(n).split('').reduce((a, b) => (ignoreZero && b === '0' ? a : a + parseInt(b)), 0);
+    return s > 9 ? reduce(s, ignoreZero) : s;
+}
+
+function calculate() {
+    const dobInput = document.getElementById('dob').value;
+    const nameInput = document.getElementById('name').value.toUpperCase();
+    if(!dobInput) return alert("Please enter birth date.");
+
+    const [y, m, d] = dobInput.split('-');
+    const fullStr = d + m + y;
+    
+    // Core Logic
+    const mulank = reduce(d);
+    const bhagyank = reduce(fullStr, true); // Zero ignored [1]
+    let yearSum = reduce(y);
+    let kua = (document.getElementById('gender').value === 'male') ? reduce(11 - yearSum) : reduce(4 + yearSum); [1]
+    
+    let nameTotal = 0;
+    nameInput.split('').forEach(char => { if(chaldean[char]) nameTotal += chaldean[char]; });
+    const nameNum = nameTotal > 0 ? reduce(nameTotal) : "N/A";
+
+    // UI Output
+    document.getElementById('results').classList.remove('hidden');
+    document.getElementById('mRes').innerHTML = `<strong>Mulank:</strong> ${mulank} (Influence starts from birth) [15]`;
+    document.getElementById('bRes').innerHTML = `<strong>Bhagyank:</strong> ${bhagyank} (Strongest after age 40) [15]`;
+    document.getElementById('kRes').innerHTML = `<strong>Kua Number:</strong> ${kua} (Your Angel Number) [1]`;
+    document.getElementById('nRes').innerHTML = `<strong>Name Number:</strong> ${nameNum} (Chaldean System) [2]`;
+
+    // Losho Grid (4-9-2, 3-5-7, 8-1-6)
+    const gridLayout = [7, 16-23];
+    let gridHtml = '';
+    gridLayout.forEach(num => {
+        let count = fullStr.split('').filter(x => x == num).length;
+        gridHtml += `<div class="grid-item">${count > 0 ? num.toString().repeat(count) : ''}</div>`;
+    });
+    document.getElementById('loshoGrid').innerHTML = gridHtml;
+
+    // Plane Analysis
+    const has = (n) => fullStr.includes(n);
+    let planes = "";
+    if(has(4)&&has(3)&&has(8)) planes += `<div class="plane"><strong>Thought Plane (4-3-8):</strong> Strong memory and planning [3].</div>`;
+    if(has(9)&&has(5)&&has(1)) planes += `<div class="plane"><strong>Willpower Line (9-5-1):</strong> Unstoppable determination [4].</div>`;
+    if(has(2)&&has(5)&&has(8)) planes += `<div class="plane"><strong>Property Line (2-5-8):</strong> Success in real estate/land [6].</div>`;
+    document.getElementById('planeResults').innerHTML = planes || "No full planes. Use remedies to balance your grid.";
+
+    document.getElementById('careerRes').innerHTML = `<strong>Career Suggestion:</strong> ${careers[mulank] || "Explore professional management."}`;
+    document.getElementById('remedyRes').innerHTML = `<strong>Key Remedy:</strong> ${remedies[mulank] || "Practice daily meditation."}`;
+}
+</script>
+</body>
+</html>
